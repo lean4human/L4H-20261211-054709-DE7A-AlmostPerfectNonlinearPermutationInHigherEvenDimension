@@ -24,6 +24,30 @@
           "value": "此问要求判定在二元域上，是否存在某个大于六的偶数维度，使该维度的向量空间具有几乎完美非线性双射。"
         }
       },
+      "review": {
+        "boundary_cases": "Eight is the smallest eligible dimension. Six and all smaller dimensions fall outside the question. Zero is excluded as a direction and included as an output value. Empty fibers satisfy the size bound.",
+        "correspondence": {
+          "conclusion": "The proposition affirms the existence of at least one such dimension and at least one almost perfect nonlinear bijection in that dimension.",
+          "correspondence": "Every nonempty derivative fiber contains an input and its distinct translate by the nonzero direction. It has cardinality at most two precisely when those two inputs exhaust it. Lean encodes this by a universal implication on pairs with equal derivative values.",
+          "definitions": "Definition One dot One on page one defines almost perfect nonlinearity by differential uniformity two. Each derivative adds the value at an input and the value at its translate by the chosen direction. A permutation is a bijective self-map of the vector space.",
+          "hypotheses": "The chosen dimension is twice a natural number greater than three. The candidate map is bijective, and the derivative condition applies to all nonzero directions and all output values.",
+          "reviewer": "site-review-WKCrusWy__WRVe6GyMJX60aiV-7dw8dP22YSQOvW3iE",
+          "scope": "The candidate map ranges over all self-maps of the chosen binary space, subject to bijectivity and the derivative condition. The paper records this existence problem and gives separate necessary conditions for equivalence to a permutation.",
+          "source_statement": "The opening paragraph of Section Five, subsection A on page thirteen, asks whether an almost perfect nonlinear permutation exists on a binary vector space of twice an integer greater than three."
+        },
+        "dependencies": "The Mathlib import supplies indexed coordinate functions, arithmetic modulo two, pointwise addition and zero, and the definition of bijectivity. The equivalence with the paper uses only the characteristic two additive structure and finiteness.",
+        "domains": "The dimension parameter belongs to the natural numbers. The domain and codomain are the same finite coordinate space over the field with two elements. Directions, inputs and derivative outputs belong to this space.",
+        "evidence": {
+          "audit_sha256": "f7cbfcb81f8df8f21ce31d9b2d028019cb76d8c079ad2682c384c62e1464a7ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c466d423514fce8c8dd70b43b09fade8f9092403c00d3a398112bc8a3fdf6be"
+        },
+        "nonvacuity": "For each eligible dimension the vector space has nonzero directions. For each such direction, evaluating the derivative at zero gives a nonempty fiber, and translation by the direction gives a second distinct input in that fiber.",
+        "preparer": "site-publication-3f0e388f8c0c12bfe7e22de2423f1d0ada66ea09",
+        "reviewer": "site-review-WKCrusWy__WRVe6GyMJX60aiV-7dw8dP22YSQOvW3iE",
+        "source_sha256": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5",
+        "target_digest": "e50c8ee3256c59b3ec8d4ba4464e84891196b1080b766c3078356c9bb14e75e7"
+      },
       "source": {
         "authors": [
           "Sophie Hannah Bénéteau",
@@ -37,7 +61,7 @@
         "revision": "3f0e388f8c0c12bfe7e22de2423f1d0ada66ea09",
         "sha256": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e50c8ee3256c59b3ec8d4ba4464e84891196b1080b766c3078356c9bb14e75e7"
     }
   }

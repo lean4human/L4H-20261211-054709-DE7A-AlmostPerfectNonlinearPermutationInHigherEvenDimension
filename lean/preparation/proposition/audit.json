@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible parameter is four and its dimension is eight. Three and lower values fail the strict inequality.",
+      "clause": "dimension",
+      "conclusion": "A witness supplies one eligible even dimension together with a map on the associated space satisfying the remaining clauses.",
+      "definitions": "The Lean domain consists of tuples of length twice this number with coordinates in the integers modulo two, the binary field.",
+      "dependencies": "Finite coordinate indexing and arithmetic modulo two give the standard binary vector space with the requested dimension.",
+      "hypotheses": "The strict lower bound exactly preserves the range of integers that the paper specifies. Every integer in that range is natural.",
+      "nonvacuity": "Four meets the dimension restriction. Its coordinate index set is nonempty, so there are also nonzero vectors to test.",
+      "quantifiers": "The outside existential selects one natural number greater than three. All subsequent requirements use that selection.",
+      "scope_and_credit": "The dimension threshold and the existential question come from the opening sentence of subsection A on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entire space is permuted, including zero. Its image at zero may be any output consistent with the two required properties.",
+      "clause": "permutation",
+      "conclusion": "A map witnessing the proposition is both injective and surjective on the chosen space and satisfies the remaining APN clauses.",
+      "definitions": "The source term permutation means a bijective map from the chosen vector space to itself. Lean uses its standard bijectivity predicate.",
+      "dependencies": "The bijectivity predicate uses Lean function injectivity and surjectivity for the indicated domain and codomain.",
+      "hypotheses": "The domain and codomain are copies of the same chosen coordinate space. Bijectivity is conjoined with the differential condition.",
+      "nonvacuity": "The identity gives an example of a bijection in each eligible dimension. The combined requirements still depend on the APN condition.",
+      "quantifiers": "After selecting the dimension, the proposition existentially quantifies one map and tests bijectivity on its whole domain and codomain.",
+      "scope_and_credit": "The word permutations is part of the recorded question on page thirteen. The quantified map can have any algebraic degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero output is included whenever it has a preimage. An empty fiber satisfies the corresponding cardinality bound automatically.",
+      "clause": "directions-and-values",
+      "conclusion": "For every output of this derivative, the subsequent restriction applies to all pairs in the corresponding fiber.",
+      "definitions": "A derivative value is the sum of the two function values at an input and at its translate by the direction.",
+      "dependencies": "The coordinate function space supplies pointwise addition and zero, so both translated inputs and derivative values have the correct type.",
+      "hypotheses": "The direction is a vector distinct from zero. The equality premise expresses that the two inputs are in the same derivative fiber.",
+      "nonvacuity": "Every eligible space has nonzero directions, and each associated derivative has an output obtained from any chosen input.",
+      "quantifiers": "Lean treats every nonzero direction and every pair of inputs. Each common derivative value is tested through the pairs of inputs in its fiber.",
+      "scope_and_credit": "The direction and output quantifiers come from the differential uniformity definition on the first page of the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty fibers have size zero. In characteristic two a fiber of a nonzero direction has even cardinality, so a singleton cannot occur.",
+      "clause": "fiber-bound",
+      "conclusion": "The original input and its translate already occupy two distinct slots in the fiber. The disjunction exhausts those slots and is equivalent to the asserted size bound.",
+      "definitions": "The displayed cardinality is the size of the set of inputs yielding the specified derivative value. Lean describes the possible members by equality.",
+      "dependencies": "Adding the direction twice returns the original input. Commutativity of addition makes the derivative value constant on the resulting pair.",
+      "hypotheses": "The implication is tested in a fixed nonzero direction and starts with equality of the two derivative values.",
+      "nonvacuity": "For any input and any nonzero direction the pair of that input and its translate gives an actual collision of derivative values.",
+      "quantifiers": "For each eligible direction and each input, the implication controls every second input with that same derivative value.",
+      "scope_and_credit": "The size bound is the frozen manuscript formulation of the definition of differential uniformity on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty fibers contribute zero to the maximum. A dimension where all directions were zero would lack the required nonempty test, and the allowed dimensions start at eight.",
+      "clause": "pairing-and-exact-uniformity",
+      "conclusion": "Under the disjunction every nonempty fiber has exactly two inputs. A nonempty fiber exists, so the maximum is exactly the value two specified by the paper.",
+      "definitions": "Translation by the fixed direction is an involution without fixed points. Differential uniformity is the largest derivative fiber size.",
+      "dependencies": "Finiteness ensures that the maximum is attained. Additive cancellation and characteristic two establish that the translated input is distinct and maps to the same derivative value.",
+      "hypotheses": "The binary field has characteristic two and the fixed direction is nonzero. The dimension constraint guarantees that such directions exist.",
+      "nonvacuity": "Choose any nonzero direction and take the derivative value at zero. Its fiber contains zero and that nonzero direction, two different inputs.",
+      "quantifiers": "Pairing holds for each nonzero direction and for every input in any nonempty fiber. Differential uniformity then takes the maximum across all tested fibers.",
+      "scope_and_credit": "This equivalence explains how the frozen manuscript and Lean both encode the value two from Definition One dot One on page one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c466d423514fce8c8dd70b43b09fade8f9092403c00d3a398112bc8a3fdf6be",
+  "repository": "lean4human/L4H-20261211-054709-DE7A-AlmostPerfectNonlinearPermutationInHigherEvenDimension",
+  "reviewer_operation": "site-review-WKCrusWy__WRVe6GyMJX60aiV-7dw8dP22YSQOvW3iE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page thirteen question is a single existence claim about an APN permutation of a binary vector space in some even dimension above six. The frozen proposition preserves the eligible dimension, the bijective self-map and the differential uniformity condition defined on page one. The translation pairing proves equivalence between the paper’s exact uniformity and the pairwise condition in Lean. The authors are credited for recording the existing open problem.",
+  "source_digest": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5",
+  "target_id": "proposition"
+}

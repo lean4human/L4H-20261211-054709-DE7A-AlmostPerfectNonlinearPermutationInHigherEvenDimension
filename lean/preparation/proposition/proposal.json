@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "an integer $m>3$ for which the binary vector space $V=\\mathbb F_2^{2m}$",
+      "id": "dimension",
+      "lean_fragment": "∃ m : ℕ,\n  3 < m ∧\n    (let V := Fin (2 * m) → ZMod 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation of $V$ is a bijection from $V$ to itself.",
+      "id": "permutation",
+      "lean_fragment": "∃ F : V → V,\n       Function.Bijective F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $a\\in V\\setminus\\{0\\}$ and every $b\\in V$, the APN condition is",
+      "id": "directions-and-values",
+      "lean_fragment": "∀ a : V, a ≠ 0 →\n           ∀ x y : V,\n             F x + F (x + a) = F y + F (y + a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl|\\{x\\in V:F(x)+F(x+a)=b\\}\\bigr|\\le 2.\n$$",
+      "id": "fiber-bound",
+      "lean_fragment": "F x + F (x + a) = F y + F (y + a) →\n               y = x ∨ y = x + a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonzero $a$, each solution $x$ is paired with the distinct solution $x+a$. Since $V$ has nonzero directions, the bound is equivalent to differential uniformity equal to two.",
+      "id": "pairing-and-exact-uniformity",
+      "lean_fragment": "F x + F (x + a) = F y + F (y + a) →\n               y = x ∨ y = x + a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f0e388f8c0c12bfe7e22de2423f1d0ada66ea09",
+  "reading": {
+    "en": {
+      "contribution": "The formal target encodes binary vectors by coordinates and characterizes each nonempty fiber of a derivative by the input and its translate in the chosen nonzero direction. It asks for the same existence statement as the paper.",
+      "credit": "Sophie Hannah Bénéteau, Nicolas Goluboff, Lukas Kölsch, and Divyesh Vaghasiya record the existing big APN question in their paper. The earliest proposer remains unverified.",
+      "motivation": "The big APN question asks whether a bijection of a binary vector space can attain differential uniformity two in some even dimension above six. Such a bijection would combine invertibility with the smallest possible differential uniformity.",
+      "statement": "Does there exist an integer $m>3$ for which the binary vector space $V=\\mathbb F_2^{2m}$ admits an almost perfect nonlinear (APN) permutation $F\\colon V\\to V$?",
+      "title": "Do almost perfect nonlinear permutations exist in higher even dimensions?"
+    },
+    "zh": {
+      "contribution": "形式化目标用坐标表示二元向量，并把每个非空差分纤维刻画为一个输入及其沿所选非零方向的平移。目标保留论文所问的存在性命题。",
+      "credit": "Sophie Hannah Bénéteau、Nicolas Goluboff、Lukas Kölsch 和 Divyesh Vaghasiya 在论文中记载了这一已有问题。最早提出者仍待考证。",
+      "motivation": "几乎完美非线性置换的大问题问的是，在某个大于六的偶数维二元向量空间上，是否存在差分均匀性为二的双射。这同时要求映射可逆并达到最小可能的差分均匀性。",
+      "statement": "是否存在整数 $m>3$，使二元向量空间 $V=\\mathbb F_2^{2m}$ 上存在一个几乎完美非线性（APN）置换 $F\\colon V\\to V$？",
+      "title": "是否存在更高偶数维的几乎完美非线性置换？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054709-DE7A-AlmostPerfectNonlinearPermutationInHigherEvenDimension",
+  "review_scope": {
+    "boundary_cases": "Eight is the smallest eligible dimension. Six and all smaller dimensions fall outside the question. Zero is excluded as a direction and included as an output value. Empty fibers satisfy the size bound.",
+    "correspondence": {
+      "conclusion": "The proposition affirms the existence of at least one such dimension and at least one almost perfect nonlinear bijection in that dimension.",
+      "correspondence": "Every nonempty derivative fiber contains an input and its distinct translate by the nonzero direction. It has cardinality at most two precisely when those two inputs exhaust it. Lean encodes this by a universal implication on pairs with equal derivative values.",
+      "definitions": "Definition One dot One on page one defines almost perfect nonlinearity by differential uniformity two. Each derivative adds the value at an input and the value at its translate by the chosen direction. A permutation is a bijective self-map of the vector space.",
+      "hypotheses": "The chosen dimension is twice a natural number greater than three. The candidate map is bijective, and the derivative condition applies to all nonzero directions and all output values.",
+      "reviewer": "site-review-WKCrusWy__WRVe6GyMJX60aiV-7dw8dP22YSQOvW3iE",
+      "scope": "The candidate map ranges over all self-maps of the chosen binary space, subject to bijectivity and the derivative condition. The paper records this existence problem and gives separate necessary conditions for equivalence to a permutation.",
+      "source_statement": "The opening paragraph of Section Five, subsection A on page thirteen, asks whether an almost perfect nonlinear permutation exists on a binary vector space of twice an integer greater than three."
+    },
+    "dependencies": "The Mathlib import supplies indexed coordinate functions, arithmetic modulo two, pointwise addition and zero, and the definition of bijectivity. The equivalence with the paper uses only the characteristic two additive structure and finiteness.",
+    "domains": "The dimension parameter belongs to the natural numbers. The domain and codomain are the same finite coordinate space over the field with two elements. Directions, inputs and derivative outputs belong to this space.",
+    "nonvacuity": "For each eligible dimension the vector space has nonzero directions. For each such direction, evaluating the derivative at zero gives a nonempty fiber, and translation by the direction gives a second distinct input in that fiber.",
+    "preparer": "site-publication-3f0e388f8c0c12bfe7e22de2423f1d0ada66ea09",
+    "reviewer": "site-review-WKCrusWy__WRVe6GyMJX60aiV-7dw8dP22YSQOvW3iE",
+    "source_sha256": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5",
+    "target_digest": "e50c8ee3256c59b3ec8d4ba4464e84891196b1080b766c3078356c9bb14e75e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophie Hannah Bénéteau",
+      "Nicolas Goluboff",
+      "Lukas Kölsch",
+      "Divyesh Vaghasiya"
+    ],
+    "locator": "Section Five, opening paragraph of subsection A, page thirteen. Definition One dot One, page one.",
+    "path": "README.md",
+    "prior_credit": "The cited paper by Sophie Hannah Bénéteau, Nicolas Goluboff, Lukas Kölsch, and Divyesh Vaghasiya records this as the big APN question. The supplied source leaves the earliest proposer undetermined.",
+    "revision": "3f0e388f8c0c12bfe7e22de2423f1d0ada66ea09",
+    "sha256": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5"
+  },
+  "source_digest": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5",
+  "sources": {
+    "README.md": {
+      "sha256": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ m : ℕ,\n  3 < m ∧\n    (let V := Fin (2 * m) → ZMod 2\n     ∃ F : V → V,\n       Function.Bijective F ∧\n         ∀ a : V, a ≠ 0 →\n           ∀ x y : V,\n             F x + F (x + a) = F y + F (y + a) →\n               y = x ∨ y = x + a)\n)\n",
+    "state": "preparing",
+    "target_digest": "e50c8ee3256c59b3ec8d4ba4464e84891196b1080b766c3078356c9bb14e75e7"
+  },
+  "target_id": "proposition"
+}

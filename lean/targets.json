@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054709-DE7A-AlmostPerfectNonlinearPermutationInHigherEvenDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer $m>3$ for which the binary vector space $V=\\mathbb F_2^{2m}$ admits an almost perfect nonlinear (APN) permutation $F\\colon V\\to V$?",
+          "title": "Do almost perfect nonlinear permutations exist in higher even dimensions?",
+          "value": "The question asks whether an almost perfect nonlinear bijection exists in any even dimension greater than six over the field with two elements."
+        },
+        "zh": {
+          "statement": "是否存在整数 $m>3$，使二元向量空间 $V=\\mathbb F_2^{2m}$ 上存在一个几乎完美非线性（APN）置换 $F\\colon V\\to V$？",
+          "title": "是否存在更高偶数维的几乎完美非线性置换？",
+          "value": "此问要求判定在二元域上，是否存在某个大于六的偶数维度，使该维度的向量空间具有几乎完美非线性双射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sophie Hannah Bénéteau",
+          "Nicolas Goluboff",
+          "Lukas Kölsch",
+          "Divyesh Vaghasiya"
+        ],
+        "locator": "Section Five, opening paragraph of subsection A, page thirteen. Definition One dot One, page one.",
+        "path": "README.md",
+        "prior_credit": "The cited paper by Sophie Hannah Bénéteau, Nicolas Goluboff, Lukas Kölsch, and Divyesh Vaghasiya records this as the big APN question. The supplied source leaves the earliest proposer undetermined.",
+        "revision": "3f0e388f8c0c12bfe7e22de2423f1d0ada66ea09",
+        "sha256": "90400a9446bf4cde952c156f9f199bc694223677543584736335ab94524bbbc5"
+      },
+      "state": "preparing",
+      "target_digest": "e50c8ee3256c59b3ec8d4ba4464e84891196b1080b766c3078356c9bb14e75e7"
+    }
+  }
 }
